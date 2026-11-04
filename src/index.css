@@ -1,132 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Great+Vibes&display=swap');
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
-
-:root {
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-heading: "Outfit", system-ui, sans-serif;
+  --font-signature: "Great Vibes", cursive;
   
-  --bg: #040406;
-  --bg-surface: #0a0b12;
-  --text-main: #f1f5f9;
-  --text-muted: #94a3b8;
-  --accent-cyan: #00f0ff;
-  --accent-magenta: #ff2df0;
+  --color-primary: #9333EA; /* Bright purple */
+  --color-primary-dark: #7C3AED;
+  --color-accent: #C026D3; /* Pink/Purple highlight */
+  
+  --color-bg-main: #FAFAFA;
+  --color-bg-card: #FFFFFF;
+  
+  --color-text-main: #111827; /* Dark slate */
+  --color-text-muted: #6B7280;
 }
 
 @layer base {
-  html, body {
-    background-color: var(--bg);
-    color: var(--text-main);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    margin: 0;
-    padding: 0;
-    overflow-x: hidden;
-    scroll-behavior: smooth;
-    color-scheme: dark;
+  :root {
+    --background: #FAFAFA;
+    --foreground: #111827;
   }
 
-  /* Custom subtle scrollbar */
-  ::-webkit-scrollbar {
-    width: 6px;
+  html {
+    scroll-behavior: smooth;
   }
-  ::-webkit-scrollbar-track {
-    background: #040406;
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    /* Very subtle geometric/dot grid background */
+    background-image: radial-gradient(rgba(147, 51, 234, 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+    overflow-x: hidden;
   }
-  ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.16);
-    border-radius: 999px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: rgba(0, 240, 255, 0.5);
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
   }
 }
 
 @layer utilities {
-  .font-italic-serif {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-style: italic;
+  .glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+  }
+  
+  .glass-nav {
+    background: rgba(250, 250, 250, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(147, 51, 234, 0.1);
   }
 
-  .font-display-condensed {
-    font-family: 'Anton', 'Impact', sans-serif;
-    letter-spacing: 0.02em;
-    line-height: 0.9;
-  }
-
-  /* Liquid Glass Surface */
-  .liquid-glass {
+  .glow-border {
     position: relative;
-    background: rgba(10, 12, 18, 0.7);
-    -webkit-backdrop-filter: blur(20px);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
   }
-
-  /* Expanding Media Card Hover */
-  .mcard-pill {
-    height: 38px;
-    width: 38px;
-    border-radius: 999px;
-    background: #ffffff;
-    color: #040406;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    overflow: hidden;
-    white-space: nowrap;
-    transition: width 0.35s var(--ease-out-quint), background-color 0.2s;
-  }
-
-  .group:hover .mcard-pill {
-    width: 154px;
-    background: #00f0ff;
-  }
-
-  .mcard-label {
+  .glow-border::before {
+    content: '';
     position: absolute;
-    left: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    inset: -2px;
+    border-radius: inherit;
+    background: linear-gradient(45deg, var(--color-primary), var(--color-accent), var(--color-primary-dark));
+    z-index: -1;
     opacity: 0;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.3s ease;
+  }
+  .glow-border:hover::before {
+    opacity: 0.5;
+  }
+  
+  .purple-shadow {
+    box-shadow: 0 10px 40px -10px rgba(147, 51, 234, 0.2);
   }
 
-  .group:hover .mcard-label {
-    opacity: 1;
-    transition-delay: 0.1s;
-  }
-
-  .mcard-icon {
-    flex: none;
-    width: 38px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transform: rotate(-45deg);
-    transition: transform 0.35s var(--ease-out-quint);
-  }
-
-  .group:hover .mcard-icon {
-    transform: none;
-  }
-
-  /* Subtle Marquee Ticker */
   @keyframes marquee {
     0% { transform: translateX(0%); }
-    100% { transform: translateX(-50%); }
+    100% { transform: translateX(-50%); } /* Translate by half since we duplicate content */
   }
 
-  .animate-ticker {
-    animation: marquee 40s linear infinite;
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
   }
 
-  .animate-ticker:hover {
+  .animate-marquee-reverse {
+    animation: marquee 30s linear infinite reverse;
+  }
+
+  .pause-animation {
     animation-play-state: paused;
+  }
+
+  .fade-edges {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
   }
 }

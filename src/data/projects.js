@@ -1,183 +1,111 @@
 export const projects = [
   {
     id: "network-anomaly-detection",
-    number: "01",
-    title: "Real-Time Explainable Network Traffic Anomaly Detection",
-    shortTitle: "Network Anomaly Detection & XAI",
-    subtitle: "Hybrid Deep Learning & Machine Learning Intrusion Defense",
-    category: "Deep Learning & Security",
-    problem: "Modern zero-day network attacks and evasive traffic anomalies bypass traditional signature-based firewalls, while standard black-box AI models fail to provide actionable security explanations for SOC analysts.",
-    solution: "Engineered an end-to-end intrusion detection pipeline coupling an unsupervised Autoencoder for continuous anomaly scoring with a tuned XGBoost classifier. Integrated live packet capture via Scapy, extracted 40+ flow features on the benchmark UNSW-NB15 dataset, and embedded TreeSHAP to deliver sub-second, explainable risk attribution per anomalous flow.",
+    title: "Real-Time Explainable Hybrid Machine Learning Framework for Network Traffic Anomaly Detection",
+    description: "Problem solved: Safeguarding networks against complex zero-day threats by detecting anomalous traffic patterns with high precision. Tools used: Python, Scikit-learn, TensorFlow, XGBoost, and SHAP to synergize an Autoencoder-based anomaly detector with a robust XGBoost classifier, providing explainable and trustworthy real-time intrusion detection.",
     year: "2025 - 2026",
-    technologies: [
-      "Python",
-      "TensorFlow",
-      "Autoencoders",
-      "XGBoost",
-      "SHAP (XAI)",
-      "Scapy",
-      "Scikit-learn",
-      "Streamlit",
-      "Pandas"
-    ],
+    category: "Machine Learning",
+    technologies: ["Python", "Pandas", "NumPy", "Scikit-learn", "TensorFlow", "XGBoost", "SHAP", "Scapy", "Streamlit"],
     image: "/network_anomaly_v2.jpg",
     githubUrl: "https://github.com/mohanm440/network-anomaly-detection",
-    liveUrl: null,
-    metrics: [
-      { label: "Architecture", value: "Autoencoder + XGBoost" },
-      { label: "Explainability", value: "TreeSHAP Local Attributions" },
-      { label: "Benchmark Dataset", value: "UNSW-NB15 Flow Vectors" },
-      { label: "Inference Mode", value: "Live Scapy Packet Capture" }
-    ],
+    liveUrl: "#TODO_ADD_URL",
     features: [
-      "Real-time packet capture and flow aggregation using Scapy",
-      "Reconstruction error anomaly scoring via deep Autoencoder",
-      "Supervised attack categorization with optimized XGBoost",
-      "SHAP waterfall and summary plots for explainable security alerts",
-      "Interactive Streamlit control center for live network monitoring"
-    ]
+      "Network traffic analysis",
+      "Data preprocessing",
+      "Feature engineering",
+      "Autoencoder anomaly detection",
+      "XGBoost classification",
+      "Hybrid decision logic",
+      "SHAP explainability",
+      "Real-time packet analysis",
+      "Streamlit dashboard"
+    ],
+    dataset: "UNSW-NB15",
+    architecture: "Autoencoder + XGBoost",
+    explainability: "SHAP"
   },
   {
     id: "sales-analytics-forecasting",
-    number: "02",
     title: "AI-Powered Sales Analytics & Demand Forecasting Platform",
-    shortTitle: "E-Commerce Demand Forecasting",
-    subtitle: "End-to-End Predictive Analytics & Automated Inventory AI",
-    category: "Machine Learning & Analytics",
-    problem: "E-commerce sellers face stockouts on high-velocity items and capital lockup from overstocked slow movers due to unpredictable seasonal shifts and volatile customer cancellation rates.",
-    solution: "Constructed an automated analytics pipeline trained on real Meesho marketplace orders and cancellations. Engineered 20+ predictive signals (lag intervals, rolling demand averages, festival surge flags, order velocities) and evaluated Linear Regression, Random Forest, and XGBoost using TimeSeriesSplit cross-validation without lookahead bias. Deployed with an interactive Streamlit + Plotly dashboard and inventory triage logic.",
+    description: "Problem solved: Empowering businesses to optimize inventory management and make data-driven decisions by accurately predicting future e-commerce sales trends. Tools used: Python, Scikit-learn, Pandas, and Matplotlib to build an end-to-end machine learning pipeline, featuring rigorous data ingestion, advanced feature engineering, and supervised regression models.",
     year: "2026",
-    technologies: [
-      "Python",
-      "Scikit-learn",
-      "XGBoost",
-      "Pandas",
-      "Plotly",
-      "Streamlit",
-      "TimeSeriesSplit",
-      "Feature Engineering"
-    ],
+    category: "Data Analysis",
+    technologies: ["Python", "Scikit-learn", "Pandas", "Matplotlib"],
     image: "/sales_forecasting_v2.jpg",
     githubUrl: "https://github.com/mohanm440",
-    liveUrl: null,
-    metrics: [
-      { label: "Data Source", value: "Real Meesho Marketplace Data" },
-      { label: "Feature Pipeline", value: "20+ Temporal & Velocity Signals" },
-      { label: "Validation Strategy", value: "TimeSeriesSplit CV (Leak-Free)" },
-      { label: "Decision Engine", value: "Reorder / Monitor / Deprioritize" }
-    ],
+    liveUrl: "#TODO_ADD_URL",
     features: [
-      "Automated multi-file order and cancellation data ingestion",
-      "Time-aware feature engineering including rolling demand and holidays",
-      "Cross-model performance comparison using MAE and RMSE",
-      "Actionable inventory recommender for stock triage",
-      "Dark-themed glassmorphic dashboard with live filtering"
-    ]
-  },
-  {
-    id: "repo-buddy",
-    number: "03",
-    title: "Repo Buddy — AI-Powered GitHub Repository Intelligence & RAG Platform",
-    shortTitle: "Repo Buddy: Codebase RAG",
-    subtitle: "Hybrid Code Search, Live Token Streaming & Cross-File Reasoning",
-    category: "Generative AI & LLMs",
-    problem: "Developers, recruiters, and engineers struggle to quickly comprehend large open-source codebases, trace complex dependencies across directories, and extract architectural insights without reading thousands of lines of unfamiliar code.",
-    solution: "Engineered a production-grade, AI-powered repository intelligence platform utilizing hybrid code search, dense AST-aware embeddings, live token streaming, and cross-file reasoning. Enables users to query any public GitHub repository in natural language with precise line-grounded citations via an interactive Streamlit interface.",
-    year: "2026",
-    technologies: [
-      "Python",
-      "Streamlit",
-      "RAG Architecture",
-      "LangChain",
-      "Vector Search",
-      "LLMs",
-      "AST Parsing",
-      "Token Streaming"
+      "End-to-end ML pipeline",
+      "Real-world e-commerce data ingestion",
+      "Feature engineering",
+      "Supervised forecasting models",
+      "Regression techniques evaluation (MAE, RMSE)",
+      "Interactive dashboards for business insights"
     ],
-    image: "/repo_buddy.jpg",
-    githubUrl: "https://github.com/mohanm440/repo-buddy",
-    liveUrl: null,
-    metrics: [
-      { label: "Core Pattern", value: "RAG & Hybrid Code Search" },
-      { label: "Context Grounding", value: "Cross-File AST & Citations" },
-      { label: "Serving & UI", value: "Streamlit Live Token Streaming" },
-      { label: "Target Scope", value: "Any Public GitHub Repository" }
-    ],
-    features: [
-      "Automated GitHub repository cloning, ingestion, and AST code parsing",
-      "Hybrid code search combining semantic vector embeddings and keyword matching",
-      "Low-latency live token streaming with real-time response generation",
-      "Cross-file multi-hop reasoning with exact source citations and line references",
-      "Clean, responsive Streamlit dashboard for interactive repository Q&A"
-    ]
+    dataset: "Real-world E-commerce",
+    architecture: "Regression Models",
+    explainability: "N/A"
   },
   {
     id: "customer-churn-prediction",
-    number: "04",
-    title: "Customer Churn Prediction Engine",
-    shortTitle: "Customer Churn Prediction",
-    subtitle: "Supervised Attrition Modeling & Retention Intelligence",
-    category: "Machine Learning",
-    problem: "Telecommunication and subscription services lose recurring revenue when at-risk accounts churn without early behavioral indicators.",
-    solution: "Developed a supervised machine learning classification pipeline analyzing user tenure, contract types, service usage, and payment methods. Engineered predictive features, addressed class imbalances, and identified key attrition drivers to enable proactive customer retention.",
+    title: "Customer Churn Prediction",
+    description: "Problem solved: Combating customer attrition in the telecommunications sector by identifying at-risk users before they leave, allowing businesses to deploy proactive retention strategies. Tools used: Python, Pandas, and Scikit-learn to analyze historical usage metrics, perform feature engineering, and train predictive machine learning classification models.",
     year: "2025",
-    technologies: [
-      "Python",
-      "Pandas",
-      "Scikit-learn",
-      "Matplotlib",
-      "Seaborn",
-      "Feature Importance"
-    ],
+    category: "Machine Learning",
+    technologies: ["Python", "Pandas", "Scikit-learn", "Matplotlib", "Seaborn"],
     image: "/customer_churn_v2.jpg",
     githubUrl: "https://github.com/mohanm440/Customer-Churn-Prediction",
-    liveUrl: null,
-    metrics: [
-      { label: "Domain", value: "Telecom Churn Analytics" },
-      { label: "Evaluation", value: "ROC-AUC & F1-Score" },
-      { label: "Key Insight", value: "Contract Term & Support Friction" },
-      { label: "Status", value: "Verified Open Source" }
-    ],
+    liveUrl: "#TODO_ADD_URL",
     features: [
-      "Exploratory Data Analysis and correlation diagnostics",
-      "Categorical encoding and balanced feature scaling",
-      "Feature importance ranking for retention insights",
-      "Comprehensive precision-recall performance trade-offs"
-    ]
+      "Exploratory Data Analysis (EDA)",
+      "Feature engineering & selection",
+      "Model training & evaluation",
+      "Predictive churn scoring"
+    ],
+    dataset: "Telco Customer Churn",
+    architecture: "Classification Models",
+    explainability: "Feature Importance"
   },
   {
     id: "hybrid-product-recommendation-system",
-    number: "05",
     title: "Hybrid Product Recommendation System",
-    shortTitle: "Hybrid Recommendation Engine",
-    subtitle: "Content-Based & Collaborative Filtering Machine Learning Pipeline",
-    category: "Machine Learning & Recommenders",
-    problem: "E-commerce users face information overload and cold-start discovery hurdles, while single-method recommender systems suffer from sparsity or lack of novelty.",
-    solution: "Engineered a hybrid recommendation engine synthesizing content-based feature similarities with collaborative user-item interaction filtering. Developed an end-to-end data processing and model evaluation pipeline with automated inference served via a Flask REST API.",
+    description: "A machine learning system that combines multiple recommendation strategies to provide highly accurate and personalized product suggestions for users. Features a robust data training pipeline and a web API built with Flask.",
     year: "2025",
-    technologies: [
-      "Python",
-      "Pandas",
-      "Scikit-learn",
-      "Jupyter",
-      "Flask",
-      "Cosine Similarity",
-      "NumPy"
-    ],
+    category: "Machine Learning",
+    technologies: ["Python", "Pandas", "Scikit-learn", "Jupyter", "Flask"],
     image: "/product_recommendation.jpg",
     githubUrl: "https://github.com/mohanm440/hybrid-product-recommendation-system",
-    liveUrl: null,
-    metrics: [
-      { label: "Core Method", value: "Hybrid (Content + Collaborative)" },
-      { label: "Similarity Metric", value: "Cosine Similarity & TF-IDF" },
-      { label: "Serving Framework", value: "Flask REST API" },
-      { label: "Pipeline Status", value: "Trained & Evaluated" }
-    ],
+    liveUrl: "#TODO_ADD_URL",
     features: [
-      "Multi-strategy hybrid recommendation logic",
-      "Automated data preprocessing, feature engineering, and cleaning",
-      "Offline training and similarity matrix serialization",
-      "RESTful inference endpoints built with Flask"
-    ]
+      "Data preprocessing & cleaning",
+      "Hybrid recommendation logic",
+      "Model training & evaluation",
+      "Web API via Flask"
+    ],
+    dataset: "Product Data",
+    architecture: "Recommendation Engine",
+    explainability: "N/A"
+  },
+  {
+    id: "repo-buddy",
+    title: "Repo Buddy: AI-Powered GitHub Repository Intelligence",
+    description: "Problem solved: Empowering developers, recruiters, and engineers to explore, query, and analyze any public GitHub repository using natural language. Tools used: Python, Streamlit, LangChain, RAG architecture, vector search, and LLMs to implement hybrid code search, live token streaming, and cross-file reasoning.",
+    year: "2026",
+    category: "Generative AI",
+    technologies: ["Python", "Streamlit", "RAG", "LangChain", "Vector Search", "LLMs"],
+    image: "/repo_buddy.jpg",
+    githubUrl: "https://github.com/mohanm440/repo-buddy",
+    liveUrl: "#TODO_ADD_URL",
+    features: [
+      "AI-powered GitHub repository intelligence",
+      "Retrieval-Augmented Generation (RAG)",
+      "Hybrid code search",
+      "Live token streaming",
+      "Cross-file reasoning",
+      "Interactive Streamlit interface"
+    ],
+    dataset: "Public GitHub Repositories",
+    architecture: "RAG & Vector Search",
+    explainability: "Source Code Grounding"
   }
 ];

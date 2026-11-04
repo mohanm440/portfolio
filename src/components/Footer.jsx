@@ -1,86 +1,40 @@
 import React from 'react';
 import { personalInfo } from '../data/portfolioData';
-import { FiGithub, FiLinkedin, FiMail, FiGlobe, FiArrowUp } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
+import { FaWhatsapp } from 'react-icons/fa';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
-    <footer className="bg-[#06070b] py-14 px-6 md:px-12 lg:px-16 border-t border-white/5 relative z-10">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <footer className="bg-white dark:bg-[#121212] py-12 border-t border-gray-100 dark:border-white/10 transition-colors duration-500">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-between">
         
-        {/* Brand Monogram & Focus */}
-        <div className="text-center md:text-left">
-          <div className="flex items-center justify-center md:justify-start gap-2.5 mb-2">
-            <span className="w-6 h-6 rounded-full bg-cyan-400 text-[#06070b] flex items-center justify-center text-xs font-black">
-              M
-            </span>
-            <span className="text-sm font-bold text-white uppercase tracking-wider font-mono">
-              Mohan M.
-            </span>
-            <span className="text-slate-600">/</span>
-            <span className="text-xs text-slate-400 font-mono">
-              AI / ML Engineer
-            </span>
-          </div>
-          <p className="text-xs text-slate-500 font-light max-w-sm">
-            Intelligent architectures, explainable network anomaly detection, and real-time machine learning pipelines.
+        <div className="text-center md:text-left mb-6 md:mb-0">
+          <h2 className="text-2xl font-bold font-heading text-gray-900 dark:text-white transition-colors">Mohan M<span className="text-purple-600 dark:text-purple-400 transition-colors">.</span></h2>
+          <p className="text-gray-500 dark:text-gray-400 mt-1 font-medium transition-colors">{personalInfo.role}</p>
+          <p className="text-gray-400 dark:text-gray-500 text-sm mt-2 max-w-sm transition-colors">
+            Building intelligent solutions with data and AI.
           </p>
         </div>
 
-        {/* Social Actions & Return to Top */}
-        <div className="flex flex-col items-center md:items-end gap-3">
-          <div className="flex items-center space-x-2.5">
-            <a
-              href={personalInfo.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="w-10 h-10 rounded-full liquid-glass flex items-center justify-center text-slate-400 hover:text-white border border-white/10 transition-colors"
-            >
-              <FiGithub size={16} />
+        <div className="flex flex-col items-center md:items-end">
+          <div className="flex space-x-4 mb-4">
+            <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="w-10 h-10 rounded-full bg-gray-50 dark:bg-[#18181b] flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/10 hover:text-gray-900 dark:hover:text-white transition-colors">
+              <FiGithub size={20} />
             </a>
-            <a
-              href={personalInfo.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="w-10 h-10 rounded-full liquid-glass flex items-center justify-center text-slate-400 hover:text-cyan-400 border border-white/10 transition-colors"
-            >
-              <FiLinkedin size={16} />
+            <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="w-10 h-10 rounded-full bg-gray-50 dark:bg-[#18181b] flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-blue-50 dark:hover:bg-blue-500/20 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+              <FiLinkedin size={20} />
             </a>
-            <a
-              href={`mailto:${personalInfo.email}`}
-              aria-label="Email"
-              className="w-10 h-10 rounded-full liquid-glass flex items-center justify-center text-slate-400 hover:text-purple-400 border border-white/10 transition-colors"
-            >
-              <FiMail size={16} />
+            <a href={`mailto:${personalInfo.email}`} aria-label="Email" className="w-10 h-10 rounded-full bg-gray-50 dark:bg-[#18181b] flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-purple-50 dark:hover:bg-purple-500/20 hover:text-purple-600 dark:hover:text-purple-400 transition-colors">
+              <FiMail size={20} />
             </a>
-            <a
-              href={personalInfo.portfolioUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Portfolio"
-              className="w-10 h-10 rounded-full liquid-glass flex items-center justify-center text-slate-400 hover:text-blue-400 border border-white/10 transition-colors"
-            >
-              <FiGlobe size={16} />
+            <a href={personalInfo.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="w-10 h-10 rounded-full bg-gray-50 dark:bg-[#18181b] flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-green-50 dark:hover:bg-green-500/20 hover:text-green-600 dark:hover:text-green-400 transition-colors">
+              <FaWhatsapp size={20} />
             </a>
-            <button
-              onClick={scrollToTop}
-              aria-label="Return to top"
-              className="w-10 h-10 rounded-full liquid-glass flex items-center justify-center text-slate-400 hover:text-white border border-white/10 transition-colors cursor-pointer"
-              title="Return to top"
-            >
-              <FiArrowUp size={16} />
-            </button>
           </div>
-
-          <p className="text-[11px] font-mono text-slate-600">
-            &copy; {currentYear} Mohan M. · Paavai Engineering College (82% CGPA)
+          <p className="text-gray-400 dark:text-gray-500 text-sm transition-colors">
+            &copy; {currentYear} Mohan M. All rights reserved.
           </p>
         </div>
 

@@ -1,34 +1,26 @@
 export const certifications = [
   {
-    name: "Python Certification",
+    name: "Python",
     provider: "IBM",
-    date: "2025",
-    type: "Programming & Data Science",
-    highlight: true,
-    description: "Comprehensive training in Python programming, data manipulation, and computational scripting."
+    date: "Issued 2025",
+    url: "#TODO_ADD_CERT_URL"
   },
   {
-    name: "Machine Learning & Deep Learning",
+    name: "Machine Learning and Deep Learning",
     provider: "Infosys Springboard",
-    date: "2026",
-    type: "Machine Learning",
-    highlight: true,
-    description: "Rigorous coursework covering classical ML algorithms, neural networks, loss functions, and model optimization."
+    date: "Issued 2026",
+    url: "#TODO_ADD_CERT_URL"
   },
   {
     name: "Data Analytics MasterClass",
     provider: "NoviTech R&D",
-    date: "June 2025",
-    type: "Data Analytics",
-    highlight: false,
-    description: "Industry-standard data analytics pipelines, statistical data cleansing, and exploratory workflows."
+    date: "Issued June 2025",
+    url: "#TODO_ADD_CERT_URL"
   },
   {
-    name: "Developing AI Applications with Python & Flask",
+    name: "Developing AI Applications with Python and Flask",
     provider: "Coursera",
-    date: "July 2025",
-    type: "Applied AI",
-    highlight: false,
-    description: "Practical engineering for packaging machine learning models into web microservices and APIs."
+    date: "Issued July 2025",
+    url: "#TODO_ADD_CERT_URL"
   }
 ];
