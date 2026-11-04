@@ -1,50 +1,39 @@
 export const personalInfo = {
-  name: "Mohan M.",
-  role: "AI & Machine Learning Engineer",
-  headline: "Building intelligent AI solutions that solve real-world problems.",
-  about: [
-    "I’m an aspiring AI/ML Engineer with a strong foundation in Python, Machine Learning, Data Analysis, Deep Learning, and SQL.",
-    "I enjoy working with data, finding meaningful patterns, and building machine learning solutions for practical problems. Through my projects and internship experience, I’ve gained hands-on experience in data preprocessing, feature engineering, model development, evaluation, and deployment.",
-    "I’m continuously improving my skills and looking for opportunities where I can learn, contribute, and grow as an AI/ML Engineer."
-  ],
+  name: "MOHAN M.",
+  shortName: "Mohan M.",
+  title: "AI / ML ENGINEER IN PROGRESS",
+  tagline: "Building intelligent systems that turn complex problems into practical solutions.",
+  status: "Available for AI/ML Engineer & Data Science roles",
+  degree: "BE Cyber Security — 82% CGPA",
+  college: "Paavai Engineering College",
   location: "Tamil Nadu, India",
   email: "mohansakthimp@gmail.com",
   phone: "+91 6379376810",
   github: "https://github.com/mohanm440",
   linkedin: "https://www.linkedin.com/in/mohansakthi/",
-  whatsapp: "https://wa.me/916379376810",
-  resumeUrl: "/Mohan_Resume.pdf"
+  portfolioUrl: "https://portfolio-mohanms.vercel.app",
+  resumeUrl: "/Mohan_Resume.pdf",
+  bio: [
+    "I am a recent BE Cyber Security graduate from Paavai Engineering College (82% CGPA), actively pursuing opportunities as an AI/ML Engineer and Data Scientist.",
+    "My focus centers on machine learning, deep learning, data analytics, explainable AI, and intelligent software development. Coming from a cybersecurity foundation, I approach machine learning with high analytical rigor—developing systems that are not only high-performing, but transparent, explainable, and resilient against real-world adversarial edge cases.",
+    "Through practical projects and internship experience, I have built end-to-end pipelines encompassing data ingestion, extensive feature engineering, unsupervised anomaly detection with Autoencoders, supervised modeling with XGBoost, and model interpretability with SHAP."
+  ],
+  pillars: [
+    {
+      title: "Machine Learning & Forecasting",
+      desc: "Supervised and unsupervised models, time-series feature engineering, and rigorous cross-validation."
+    },
+    {
+      title: "Deep Learning & Anomaly Detection",
+      desc: "Neural network architectures, reconstruction-error Autoencoders, and real-time packet inspection."
+    },
+    {
+      title: "Explainable AI (XAI)",
+      desc: "SHAP-driven feature attributions that decode black-box models into actionable, trustworthy insights."
+    },
+    {
+      title: "End-to-End Application Delivery",
+      desc: "Deploying clean inference APIs with FastAPI and interactive glassmorphic dashboards with Streamlit."
+    }
+  ]
 };
-
-export const whatIDo = [
-  {
-    title: "Machine Learning",
-    description: "Build predictive models using Python, Scikit-learn, and XGBoost.",
-    icon: "FaRobot"
-  },
-  {
-    title: "Data Analytics",
-    description: "Clean, analyze, visualize, and extract insights from real-world datasets.",
-    icon: "FaChartBar"
-  },
-  {
-    title: "Deep Learning",
-    description: "Develop neural-network-based solutions using TensorFlow and PyTorch.",
-    icon: "FaBrain"
-  },
-  {
-    title: "Anomaly Detection",
-    description: "Develop systems to identify unusual patterns and potential network attacks.",
-    icon: "FaSearch"
-  },
-  {
-    title: "Explainable AI",
-    description: "Use SHAP and model interpretation techniques to explain ML predictions.",
-    icon: "FaLightbulb"
-  },
-  {
-    title: "AI Applications",
-    description: "Build practical AI/ML applications and turn models into usable solutions.",
-    icon: "FaLaptopCode"
-  }
-];

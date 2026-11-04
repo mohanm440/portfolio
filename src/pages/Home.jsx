@@ -1,17 +1,13 @@
 import React, { useEffect } from 'react';
 import Hero from '../components/Hero';
 import About from '../components/About';
-import Skills from '../components/Skills';
-import WhatIDo from '../components/WhatIDo';
 import Projects from '../components/Projects';
-import Experience from '../components/Experience';
+import Skills from '../components/Skills';
 import Education from '../components/Education';
-import Certifications from '../components/Certifications';
 import Contact from '../components/Contact';
 
 const Home = () => {
   useEffect(() => {
-    // If there's a hash in the URL (like #projects), scroll to it after rendering
     if (window.location.hash) {
       const id = window.location.hash.substring(1);
       setTimeout(() => {
@@ -19,22 +15,19 @@ const Home = () => {
         if (element) {
           element.scrollIntoView({ behavior: 'smooth' });
         }
-      }, 100); // tiny delay ensures all components are mounted before scrolling
+      }, 100);
     } else {
-      window.scrollTo(0, 0); // scroll to top if no hash
+      window.scrollTo(0, 0);
     }
   }, []);
 
   return (
-    <div className="w-full">
+    <div className="w-full bg-[#07070a] text-slate-100 min-h-screen selection:bg-indigo-500/30 selection:text-indigo-200">
       <Hero />
       <About />
-      <Skills />
-      <WhatIDo />
       <Projects />
-      <Experience />
+      <Skills />
       <Education />
-      <Certifications />
       <Contact />
     </div>
   );

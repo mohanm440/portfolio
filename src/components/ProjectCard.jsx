@@ -1,96 +1,142 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { FiGithub, FiExternalLink, FiArrowRight } from 'react-icons/fi';
 import { motion } from 'framer-motion';
+import { FiGithub, FiExternalLink, FiMaximize2, FiArrowUpRight, FiLayers } from 'react-icons/fi';
 
-const ProjectCard = ({ project, index }) => {
+const ProjectCard = ({ project, index, onSelectProject }) => {
   const isEven = index % 2 === 0;
 
   return (
-    <motion.div 
-      className="sticky z-10 bg-white dark:bg-[#121212] border border-gray-100 dark:border-white/10 rounded-[2.5rem] p-6 md:p-10 shadow-lg dark:shadow-none transition-colors duration-500"
-      style={{ top: `calc(8rem + ${index * 2}rem)` }}
-      initial={{ opacity: 0, y: 40 }}
+    <motion.article
+      initial={{ opacity: 0, y: 35 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.6 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+      className="group relative rounded-[2rem] liquid-glass border border-white/10 hover:border-white/20 transition-all duration-500 overflow-hidden shadow-2xl"
     >
-      <div className={`flex flex-col ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-12 lg:gap-20 items-center group`}>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center p-6 sm:p-8 lg:p-10">
         
-        {/* Image Side */}
-        <div className="w-full lg:w-1/2">
-          <div className="relative rounded-[2rem] overflow-hidden shadow-xl aspect-video glow-border group-hover:-translate-y-2 transition-all duration-500">
-            {project.image ? (
-              <img 
-                src={project.image} 
-                alt={project.title} 
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                onError={(e) => { e.target.src = 'https://via.placeholder.com/800x600?text=Project+Image' }}
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center bg-gray-100 dark:bg-[#18181b] text-gray-400 dark:text-gray-600 font-medium transition-colors">No Image</div>
-            )}
-            
-            {/* Hover Overlay */}
-            <div className="absolute inset-0 bg-purple-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
-              <Link to={`/projects/${project.id}`} className="bg-white text-purple-600 px-6 py-3 rounded-full font-bold flex items-center hover:bg-gray-50 hover:scale-105 transition-transform">
-                View Project <FiArrowRight className="ml-2" />
-              </Link>
+        {/* Media / Visual Showcase Column (6 cols) */}
+        <div className={`lg:col-span-6 relative overflow-hidden rounded-2xl border border-white/10 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
+          <div 
+            onClick={() => onSelectProject(project)}
+            className="relative aspect-video w-full overflow-hidden bg-[#0a0d18] cursor-pointer"
+          >
+            <img
+              src={project.image}
+              alt={project.title}
+              loading="lazy"
+              className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 opacity-90 group-hover:opacity-100"
+            />
+            {/* Subtle gradient vignette to protect text and indicators */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#06070b]/90 via-transparent to-transparent pointer-events-none" />
+
+            {/* Index Badge */}
+            <div className="absolute top-3 left-3 px-3 py-1 rounded-full liquid-glass border border-white/10 text-[11px] font-mono font-bold text-white tracking-widest uppercase">
+              PROJECT {project.number}
+            </div>
+
+            {/* MotionSites Signature Media-Card Hover Pill (Expanding 38px -> 154px) */}
+            <div className="absolute bottom-4 right-4 mcard-pill pointer-events-none shadow-xl">
+              <span className="mcard-label text-[#06070b]">View Details</span>
+              <div className="mcard-icon text-[#06070b]">
+                <FiArrowUpRight className="text-base" />
+              </div>
             </div>
           </div>
         </div>
-        
-        {/* Text Side */}
-        <div className="w-full lg:w-1/2 flex flex-col justify-center">
-          <div className="mb-4 flex items-center space-x-4">
-            <span className="text-sm font-bold text-purple-600 dark:text-purple-400 tracking-wider uppercase border border-purple-200 dark:border-purple-500/30 bg-purple-50 dark:bg-purple-900/20 px-4 py-1.5 rounded-full transition-colors">
-              {project.category}
-            </span>
-            <span className="text-gray-500 dark:text-gray-400 font-medium transition-colors">{project.year}</span>
+
+        {/* Technical Specification & Architectural Solution (6 cols) */}
+        <div className={`lg:col-span-6 flex flex-col justify-between space-y-6 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
+          
+          <div>
+            {/* Category Eyebrow & Timeline */}
+            <div className="flex items-center gap-2.5 text-xs font-mono text-cyan-400 tracking-wider uppercase mb-2">
+              <span>{project.category}</span>
+              <span className="text-slate-600">/</span>
+              <span className="text-slate-400">{project.year}</span>
+            </div>
+
+            {/* Main Title */}
+            <h3 
+              onClick={() => onSelectProject(project)}
+              className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight uppercase leading-snug mb-2 cursor-pointer hover:text-cyan-300 transition-colors"
+            >
+              {project.title}
+            </h3>
+
+            {/* Subtitle Architecture */}
+            <p className="text-xs sm:text-sm font-mono text-slate-400 mb-4">
+              {project.subtitle}
+            </p>
+
+            {/* Problem & Solution */}
+            <div className="space-y-3 text-slate-300 text-xs sm:text-sm leading-relaxed font-light">
+              <p>
+                <strong className="text-slate-100 font-semibold">The Problem: </strong>
+                {project.problem}
+              </p>
+              <p>
+                <strong className="text-slate-100 font-semibold">Engineered Solution: </strong>
+                {project.solution}
+              </p>
+            </div>
           </div>
 
-          <h3 className="text-3xl lg:text-4xl font-bold font-heading text-gray-900 dark:text-white mb-6 leading-tight group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
-            {project.title}
-          </h3>
-          
-          <p className="text-gray-600 dark:text-gray-300 text-lg leading-relaxed mb-8 transition-colors">
-            {project.description}
-          </p>
+          {/* Key Metrics Chips */}
+          <div className="grid grid-cols-2 gap-2.5 py-2.5 border-y border-white/5">
+            {project.metrics.slice(0, 2).map((m, idx) => (
+              <div key={idx} className="p-2.5 rounded-xl bg-white/[0.02] border border-white/5">
+                <span className="block text-[10px] uppercase font-mono tracking-wider text-slate-500 mb-0.5">
+                  {m.label}
+                </span>
+                <span className="text-xs font-semibold text-slate-200">
+                  {m.value}
+                </span>
+              </div>
+            ))}
+          </div>
 
-          {/* Tags */}
-          <div className="flex flex-wrap gap-2 mb-10">
-            {project.technologies.map((tech, idx) => (
-              <span key={idx} className="px-4 py-2 bg-gray-50 dark:bg-[#18181b] border border-gray-100 dark:border-white/10 text-gray-700 dark:text-gray-300 rounded-lg text-sm font-medium transition-colors">
+          {/* Technologies Badges */}
+          <div className="flex flex-wrap gap-1.5">
+            {project.technologies.map((tech) => (
+              <span
+                key={tech}
+                className="px-2.5 py-1 rounded-lg text-[11px] font-mono text-slate-300 bg-white/[0.03] border border-white/5"
+              >
                 {tech}
               </span>
             ))}
           </div>
-          
-          {/* Action Links */}
-          <div className="flex gap-4">
-            <a 
-              href={project.githubUrl} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="py-3 px-6 border border-gray-200 dark:border-white/20 text-gray-800 dark:text-gray-200 rounded-xl flex items-center justify-center hover:bg-gray-50 dark:hover:bg-white/5 hover:border-gray-300 dark:hover:border-white/30 font-semibold transition-all hover:-translate-y-1"
+
+          {/* Explicit Actions: Inspect Architecture & GitHub */}
+          <div className="flex items-center gap-3 pt-2">
+            <button
+              onClick={() => onSelectProject(project)}
+              className="px-5 py-2.5 rounded-full bg-white hover:bg-slate-200 text-[#06070b] text-xs font-semibold tracking-wider uppercase flex items-center gap-2 transition-all cursor-pointer shadow-md shadow-white/10 hover:scale-[1.02] active:scale-[0.98]"
             >
-              <FiGithub className="mr-2" size={20} /> View Github
-            </a>
-            {project.liveUrl && project.liveUrl !== "#TODO_ADD_URL" && (
-              <a 
-                href={project.liveUrl} 
-                target="_blank" 
+              <span>Inspect Architecture</span>
+              <FiMaximize2 />
+            </button>
+
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
                 rel="noopener noreferrer"
-                className="py-3 px-6 bg-purple-600 text-white rounded-xl flex items-center justify-center hover:bg-purple-700 font-semibold transition-all hover:-translate-y-1 shadow-md purple-shadow"
+                className="px-4 py-2.5 rounded-full liquid-glass text-slate-300 hover:text-white text-xs font-semibold tracking-wider uppercase flex items-center gap-2 border border-white/10 transition-all cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
+                title="View GitHub Repository"
               >
-                <FiExternalLink className="mr-2" size={20} /> Live Demo
+                <FiGithub className="text-sm text-cyan-400" />
+                <span>GitHub</span>
+                <FiArrowUpRight className="text-xs text-slate-500" />
               </a>
             )}
           </div>
+
         </div>
 
       </div>
-    </motion.div>
+    </motion.article>
   );
 };
 

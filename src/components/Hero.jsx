@@ -1,99 +1,216 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { FiDownload, FiArrowRight } from 'react-icons/fi';
 import { personalInfo } from '../data/portfolioData';
+import ThreeHeroCanvas from './ThreeHeroCanvas';
 
 const Hero = () => {
-  const [roleText, setRoleText] = useState('');
-  const fullText = personalInfo.role;
-  
-  useEffect(() => {
-    let i = 0;
-    let isDeleting = false;
-    let timer;
+  const [localTime, setLocalTime] = useState('');
 
-    const type = () => {
-      if (!isDeleting && i <= fullText.length) {
-        setRoleText(fullText.substring(0, i));
-        i++;
-        timer = setTimeout(type, 100);
-      } else if (isDeleting && i >= 0) {
-        setRoleText(fullText.substring(0, i));
-        i--;
-        timer = setTimeout(type, 50);
-      } else {
-        isDeleting = !isDeleting;
-        // Pause at the end before deleting, and pause at the beginning before re-typing
-        timer = setTimeout(type, isDeleting ? 2000 : 500); 
-      }
+  // Live IST local time clock
+  useEffect(() => {
+    const updateTime = () => {
+      const now = new Date();
+      // Format time in Indian Standard Time (IST)
+      const options = {
+        timeZone: 'Asia/Kolkata',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      };
+      const timeStr = now.toLocaleTimeString('en-US', options).toLowerCase();
+      setLocalTime(`IST ${timeStr}`);
     };
 
-    timer = setTimeout(type, 100);
-    return () => clearTimeout(timer);
-  }, [fullText]);
+    updateTime();
+    const interval = setInterval(updateTime, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-white dark:bg-transparent">
-      
-      {/* Background Video */}
-      <div className="absolute inset-0 w-full h-full z-0 overflow-hidden bg-white group">
-        <video 
-          autoPlay 
-          loop 
-          muted 
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover object-right opacity-90 transform group-hover:scale-105 transition-transform duration-[2000ms] ease-out"
-        >
-          <source src="/hero-video.mp4" type="video/mp4" />
-        </video>
-        {/* Soft gradient to ensure text readability without hiding the video */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white/60 dark:from-[#121212]/80 to-transparent w-full"></div>
-      </div>
+    <section 
+      id="home" 
+      className="relative min-h-screen w-full flex flex-col justify-between p-6 sm:p-10 lg:p-12 overflow-hidden bg-[#040406] text-white select-none"
+      aria-label="Mohan M. — Creative AI / ML Engineer Portfolio"
+    >
+      {/* 3D Iridescent Fluid Pearl & Reflective Floor Canvas */}
+      <ThreeHeroCanvas />
 
-      <div className="w-full max-w-7xl mx-auto px-6 md:px-12 flex flex-col items-start justify-center relative z-10 h-full">
+      {/* TOP HEADER BAR (Exact 4-column layout as reference image) */}
+      <header className="relative z-20 w-full grid grid-cols-2 md:grid-cols-4 gap-6 text-[12px] font-mono leading-relaxed">
         
-        {/* Main Content: Text and Photo */}
-        <div className="w-full mt-12 md:mt-0">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            
-            {/* Photo above the text */}
-            <div className="mb-8 relative w-32 h-32 md:w-40 md:h-40 group cursor-pointer hover:-translate-y-2 hover:scale-[1.02] transition-all duration-300">
-              <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-purple-500 to-pink-300 blur-md opacity-50 animate-pulse group-hover:opacity-80 transition-opacity"></div>
-              <div className="w-full h-full rounded-full overflow-hidden border-4 border-white dark:border-gray-800 shadow-xl relative z-10 bg-white/50 dark:bg-black/50 backdrop-blur-sm group-hover:border-purple-200 dark:group-hover:border-purple-500 transition-colors">
-                <img 
-                  src="/portrait.png" 
-                  alt="Mohan M." 
-                  className="w-full h-full object-cover"
-                  onError={(e) => { e.target.src = 'https://via.placeholder.com/200?text=Your+Photo' }}
-                />
-              </div>
-            </div>
+        {/* Col 1: Brand Monogram */}
+        <div>
+          <span className="font-black text-sm tracking-widest uppercase block text-white font-sans">
+            MOHAN<br />M.
+          </span>
+        </div>
 
-            <p className="text-purple-600 dark:text-purple-400 font-semibold tracking-wider uppercase mb-2">Hi, I'm</p>
-            <h1 className="text-5xl md:text-7xl font-bold font-heading text-gray-900 dark:text-white mb-4 tracking-tight drop-shadow-sm">
-              {personalInfo.name}
+        {/* Col 2: Availability & Email Link */}
+        <div className="text-slate-400">
+          <span className="block text-slate-500 mb-0.5">Available for AI/ML roles:</span>
+          <a 
+            href={`mailto:${personalInfo.email}`}
+            className="text-white hover:text-cyan-400 underline decoration-slate-600 underline-offset-4 transition-colors"
+          >
+            {personalInfo.email}
+          </a>
+        </div>
+
+        {/* Col 3: Core Disciplines / Credentials */}
+        <div className="hidden md:block text-slate-400">
+          <span className="text-white font-semibold block">Paavai Eng. (82% CGPA)</span>
+          <span>Python, TensorFlow, PyTorch</span><br />
+          <span>Autoencoders, XGBoost, SHAP</span><br />
+          <span>Streamlit, FastAPI, RAG</span>
+        </div>
+
+        {/* Col 4: Top-Right Navigation Links */}
+        <nav className="flex flex-col items-end text-right space-y-1 text-slate-400">
+          <button 
+            onClick={() => scrollToSection('home')}
+            className="text-white hover:text-cyan-400 transition-colors cursor-pointer flex items-center gap-1"
+          >
+            <span>Home</span>
+            <span className="text-cyan-400">&lt;</span>
+          </button>
+          <button 
+            onClick={() => scrollToSection('projects')}
+            className="hover:text-white transition-colors cursor-pointer"
+          >
+            Projects
+          </button>
+          <button 
+            onClick={() => scrollToSection('skills')}
+            className="hover:text-white transition-colors cursor-pointer"
+          >
+            Skills
+          </button>
+          <button 
+            onClick={() => scrollToSection('education')}
+            className="hover:text-white transition-colors cursor-pointer"
+          >
+            Education
+          </button>
+          <button 
+            onClick={() => scrollToSection('contact')}
+            className="hover:text-white transition-colors cursor-pointer"
+          >
+            Contact
+          </button>
+        </nav>
+
+      </header>
+
+      {/* CENTER STAGE: Left Big Typography & Right Intro Statement */}
+      <div className="relative z-10 w-full my-auto py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pointer-events-none">
+        
+        {/* Left Side: "Creative AI ENGINEER." */}
+        <div className="lg:col-span-5 pointer-events-auto">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {/* Elegant Script / Italic Serif Top Word */}
+            <span className="font-italic-serif text-5xl sm:text-7xl lg:text-[7.5rem] text-white block leading-[0.95] drop-shadow-2xl">
+              Creative
+            </span>
+            {/* Massive Bold Industrial Condensed Sans Bottom Word */}
+            <h1 className="font-display-condensed text-6xl sm:text-8xl lg:text-[10.5rem] tracking-tight text-white block leading-[0.88] drop-shadow-2xl">
+              AI ENGINEER.
             </h1>
-            <div className="h-10 md:h-12 mb-6">
-              <h2 className="text-2xl md:text-3xl font-medium text-gray-700 dark:text-gray-300">
-                {roleText}<span className="animate-pulse text-purple-500 font-bold">|</span>
-              </h2>
-            </div>
-            <p className="text-lg text-gray-700 dark:text-gray-300 mb-8 max-w-xl leading-relaxed bg-white/50 dark:bg-[#18181b]/50 backdrop-blur-sm p-4 rounded-2xl border border-white/60 dark:border-white/5 shadow-sm hover:shadow-md transition-all">
-              I’m an aspiring AI/ML Engineer focused on building practical, data-driven solutions to real-world problems. I specialize in Python, Machine Learning, Deep Learning, and Data Analysis, with hands-on experience developing end-to-end AI projects from raw data to deployable applications.
+          </motion.div>
+        </div>
+
+        {/* Center Gap for 3D Floating Iridescent Sphere */}
+        <div className="lg:col-span-3 hidden lg:block" aria-hidden="true" />
+
+        {/* Right Side: Editorial Statement */}
+        <div className="lg:col-span-4 lg:pl-4 pointer-events-auto">
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            className="text-xs sm:text-[13px] font-mono leading-relaxed text-slate-300 space-y-4 max-w-md"
+          >
+            <p>
+              Hi! I'm Mohan M., an India-based <strong className="text-white font-bold">AI / ML Engineer</strong> and <strong className="text-white font-bold">Cyber Security graduate</strong>.
             </p>
-            
-            <div className="flex flex-wrap gap-4">
-              <a href={personalInfo.resumeUrl} download="Mohan_M_Resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center px-6 py-3 bg-purple-600 text-white rounded-xl hover:bg-purple-700 hover:-translate-y-1 hover:scale-105 transition-all shadow-lg purple-shadow font-medium">
-                <FiDownload className="mr-2" /> Download Resume
-              </a>
-              <a href="#projects" className="inline-flex items-center px-6 py-3 bg-white/80 dark:bg-[#18181b]/80 backdrop-blur-md text-gray-900 dark:text-white border border-purple-100 dark:border-white/10 rounded-xl hover:bg-purple-50 dark:hover:bg-white/5 hover:border-purple-300 dark:hover:border-white/20 hover:-translate-y-1 hover:scale-105 transition-all shadow-sm font-medium">
-                View Projects <FiArrowRight className="ml-2 text-purple-600 dark:text-purple-400" />
+            <p>
+              Graduated with an <strong className="text-cyan-400 font-bold">82% CGPA</strong> from Paavai Engineering College. My focus lies in creating <strong className="text-white font-bold">explainable AI architectures</strong>, real-time intrusion anomaly detection with <strong className="text-white font-bold">Autoencoders &amp; XGBoost</strong>, and scalable machine learning applications.
+            </p>
+            <div className="pt-2 flex items-center gap-4">
+              <a 
+                href={personalInfo.resumeUrl}
+                download="Mohan_Resume.pdf"
+                className="inline-flex items-center gap-1.5 text-xs font-mono text-cyan-400 hover:text-white underline underline-offset-4 transition-colors"
+              >
+                Download Resume (PDF) &rarr;
               </a>
             </div>
           </motion.div>
         </div>
 
       </div>
+
+      {/* BOTTOM FOOTER BAR (Exact layout as reference image) */}
+      <footer className="relative z-20 w-full grid grid-cols-2 md:grid-cols-4 gap-6 items-end text-[11px] font-mono text-slate-400">
+        
+        {/* Col 1: Dynamic Local Time */}
+        <div>
+          <span className="block text-slate-500 uppercase tracking-wider text-[10px]">Local time</span>
+          <span className="text-white font-semibold">{localTime || 'IST 4:45 p.m.'}</span>
+        </div>
+
+        {/* Col 2: Social Links */}
+        <div className="flex flex-col space-y-0.5">
+          <a 
+            href={personalInfo.github} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="hover:text-cyan-400 transition-colors"
+          >
+            Github
+          </a>
+          <a 
+            href={personalInfo.linkedin} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="hover:text-cyan-400 transition-colors"
+          >
+            LinkedIn
+          </a>
+          <a 
+            href={personalInfo.portfolioUrl} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="hover:text-cyan-400 transition-colors"
+          >
+            Portfolio
+          </a>
+        </div>
+
+        {/* Col 3: Technical Signature Tag */}
+        <div className="hidden md:block text-slate-500 text-[10px]">
+          <span>THREE.JS GLSL SHADER</span><br />
+          <span>IRIDESCENT FLUID CORE</span>
+        </div>
+
+        {/* Col 4: Copyright & Brand */}
+        <div className="text-right">
+          <span className="text-slate-500 block text-[10px]">&copy; 2026</span>
+          <span className="text-white font-bold tracking-widest uppercase font-sans">
+            MOHAN M.
+          </span>
+        </div>
+
+      </footer>
+
     </section>
   );
 };
