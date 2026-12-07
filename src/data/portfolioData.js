@@ -13,7 +13,7 @@ export const personalInfo = {
   github: "https://github.com/mohanm440",
   linkedin: "https://www.linkedin.com/in/mohansakthi/",
   whatsapp: "https://wa.me/916379376810",
-  resumeUrl: "/Mohan_Resume.pdf"
+  resumeUrl: "/Mohan_M_Resume.pdf"
 };
 
 export const whatIDo = [
